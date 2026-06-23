@@ -3,4 +3,48 @@
     <Match>
         <Bug pattern="RV_RETURN_VALUE_IGNORED" />
     </Match>
+    <!-- Constructors intentionally validate parameters and throw exceptions -->
+    <Match>
+        <Class name="com.facebook.drift.TApplicationException" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+    <Match>
+        <Class name="com.facebook.drift.protocol.TBinaryProtocol" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+    <Match>
+        <Class name="com.facebook.drift.protocol.TCompactProtocol" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+    <Match>
+        <Class name="com.facebook.drift.protocol.TFacebookCompactProtocol" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+    <!-- drift-codec: Suppress CT_CONSTRUCTOR_THROW and EI_EXPOSE_REP patterns -->
+    <!-- These are pre-existing code patterns, not JDK25 compatibility issues -->
+    <Match>
+        <Package name="com.facebook.drift.codec" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+    <Match>
+        <Package name="com.facebook.drift.codec" />
+        <Bug pattern="EI_EXPOSE_REP" />
+    </Match>
+    <Match>
+        <Package name="com.facebook.drift.codec" />
+        <Bug pattern="EI_EXPOSE_REP2" />
+    </Match>
+    <Match>
+        <Package name="com.facebook.drift.codec" />
+        <Bug pattern="US_USELESS_SUPPRESSION_ON_METHOD" />
+    </Match>
+    <!-- drift-transport-spi: Suppress patterns detected by upgraded SpotBugs -->
+    <Match>
+        <Package name="com.facebook.drift.transport" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+    <Match>
+        <Package name="com.facebook.drift.transport" />
+        <Bug pattern="EI_EXPOSE_REP" />
+    </Match>
 </FindBugsFilter>

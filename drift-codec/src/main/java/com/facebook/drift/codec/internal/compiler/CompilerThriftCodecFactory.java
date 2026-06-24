@@ -15,7 +15,7 @@
  */
 package com.facebook.drift.codec.internal.compiler;
 
-import com.facebook.airlift.bytecode.DynamicClassLoader;
+import io.airlift.bytecode.DynamicClassLoader;
 import com.facebook.drift.codec.ThriftCodec;
 import com.facebook.drift.codec.ThriftCodecManager;
 import com.facebook.drift.codec.internal.ForCompiler;
